@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="ms" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistem Pendaftaran Pertandingan Matematik - SJKT Pasir Gudang</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              300: '#93c5fd',
+              400: '#60a5fa',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a',
+            }
+          },
+          boxShadow: {
+            'glass': '0 8px 32px 0 rgba(31, 38, 135, 0.07)',
+            'glass-dark': '0 8px 32px 0 rgba(0, 0, 0, 0.37)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .dark ::-webkit-scrollbar-track {
+      background: rgba(30, 41, 59, 0.5);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .dark ::-webkit-scrollbar-thumb {
+      background: #475569;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Kesan Glassmorphism */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .dark .glass-card {
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    /* Transisi kad pilihan pertandingan */
+    .comp-card {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Animasi simbol kejayaan */
+    @keyframes stroke {
+      100% { stroke-dashoffset: 0; }
+    }
+    @keyframes scale {
+      0%, 100% { transform: none; }
+      50% { transform: scale3d(1.1, 1.1, 1); }
+    }
+    @keyframes fill {
+      100% { box-shadow: inset 0px 0px 0px 30px #10b981; }
+    }
+    .checkmark__circle {
+      stroke-dasharray: 166;
+      stroke-dashoffset: 166;
+      stroke-width: 2;
+      stroke-miterlimit: 10;
+      stroke: #10b981;
+      fill: none;
+      animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+    }
+    .checkmark {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: block;
+      stroke-width: 2;
+      stroke: #fff;
+      stroke-miterlimit: 10;
+      box-shadow: inset 0px 0px 0px #10b981;
+      animation: fill .4s ease-in-out .4s forwards, scale .3s ease-in-out .9s both;
+    }
+    .checkmark__check {
+      transform-origin: 50% 50%;
+      stroke-dasharray: 48;
+      stroke-dashoffset: 48;
+      animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-tr from-brand-50 via-slate-50 to-brand-100 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-300">
+
+  <header class="sticky top-0 z-40 w-full glass-card border-b border-slate-200/50 dark:border-slate-800/50 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <!-- Logo SJKT PPD Pasir Gudang -->
+        <div class="w-10 h-10 rounded-full bg-brand-600 dark:bg-brand-500 flex items-center justify-center text-white font-bold shadow-md shadow-brand-500/20 transform transition duration-300 hover:rotate-12">
+          <i class="fa-solid fa-graduation-cap text-lg"></i>
+        </div>
+        <div>
+          <span class="font-extrabold text-base sm:text-lg bg-gradient-to-r from-brand-700 to-blue-500 dark:from-brand-400 dark:to-blue-300 bg-clip-text text-transparent">SJKT PPD PASIR GUDANG</span>
+          <p class="text-[9px] sm:text-[10px] text-slate-500 dark:text-slate-400 tracking-wider uppercase font-semibold">Kecemerlangan Dalam Pendidikan</p>
+        </div>
+      </div>
+
+      <div class="flex items-center space-x-3">
+        <!-- Butang Mod Gelap -->
+        <button id="themeToggleBtn" onclick="toggleTheme()" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-all duration-300 shadow-inner focus:outline-none focus:ring-2 focus:ring-brand-500" title="Tukar Tema">
+          <i id="themeIcon" class="fa-solid fa-moon text-lg"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- WADAH UTAMA -->
+  <main class="flex-grow max-w-4xl w-full mx-auto px-4 py-8 sm:px-6 lg:py-12">
+    <!-- Hero Pengepala -->
+    <div class="text-center mb-8 space-y-3">
+      <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-brand-100/60 dark:bg-brand-950/40 text-brand-700 dark:text-brand-300 text-xs font-bold tracking-wide uppercase border border-brand-200/50 dark:border-brand-800/30">
+        <i class="fa-solid fa-calculator animate-pulse"></i>
+        <span>Sesi Akademik 2026/2027</span>
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight sm:leading-tight">
+        Sistem Pendaftaran <span class="bg-gradient-to-r from-brand-600 to-blue-500 dark:from-brand-400 dark:to-blue-300 bg-clip-text text-transparent">Pertandingan Matematik</span>
+      </h1>
+      <p class="text-slate-600 dark:text-slate-300 max-w-2xl mx-auto text-xs sm:text-sm">
+        Selamat datang! Portal rasmi guru pembimbing daerah Pasir Gudang bagi mendaftarkan dan memantau rekod penyertaan murid ke pertandingan matematik berprestij.
+      </p>
+    </div>
+
+    <!-- MENU NAVIGASI TAB -->
+    <div class="flex justify-center mb-8">
+      <div class="bg-slate-100 dark:bg-slate-900 p-1.5 rounded-2xl flex space-x-1 shadow-inner border border-slate-200/30 dark:border-slate-800/40">
+        <button onclick="switchTab('form-tab')" id="form-tab-btn" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 flex items-center space-x-2 bg-white dark:bg-slate-850 text-brand-700 dark:text-white shadow-md">
+          <i class="fa-solid fa-file-signature text-base"></i>
+          <span>Borang Pendaftaran</span>
+        </button>
+        <button onclick="switchTab('leaderboard-tab')" id="leaderboard-tab-btn" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-300 flex items-center space-x-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+          <i class="fa-solid fa-chart-simple text-base text-amber-500"></i>
+          <span>Papan Pendahulu & Statistik</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- TAB 1: BORANG PENDAFTARAN -->
+    <div id="form-section-container" class="space-y-8">
+      <form id="registrationForm" onsubmit="handleRegistrationSubmit(event)" class="space-y-8" novalidate>
+        
+        <section class="glass-card rounded-2xl p-6 sm:p-8 shadow-glass dark:shadow-glass-dark border border-white/20 dark:border-slate-800/80 transition-all duration-300">
+          <div class="flex items-center space-x-3 mb-6">
+            <div class="w-8 h-8 rounded-lg bg-brand-100 dark:bg-brand-950 flex items-center justify-center text-brand-600 dark:text-brand-400 font-bold">1</div>
+            <h2 class="text-lg font-bold text-slate-900 dark:text-white">Pilih Pertandingan</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Kad Pilihan 1 -->
+            <label class="relative block cursor-pointer">
+              <input type="radio" name="competition" value="Mathable Deluxe" class="peer sr-only" checked onclick="toggleCompetition('Mathable Deluxe')">
+              <div class="comp-card h-full p-5 rounded-xl border-2 border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 peer-checked:border-brand-500 peer-checked:ring-2 peer-checked:ring-brand-500/20 peer-checked:bg-brand-50/20 dark:peer-checked:bg-brand-950/10 hover:border-slate-300 dark:hover:border-slate-700 shadow-sm">
+                <div class="flex justify-between items-start mb-3">
+                  <span class="text-xs font-bold text-brand-600 dark:text-brand-400 tracking-wider uppercase">Individu / Berpasangan</span>
+                  <span class="flex items-center justify-center w-5 h-5 rounded-full bg-slate-100 dark:bg-slate-800 text-transparent peer-checked:bg-brand-600 peer-checked:text-white transition-all">
+                    <i class="fa-solid fa-circle-check text-brand-600 dark:text-brand-400 hidden peer-checked:block"></i>
+                  </span>
+                </div>
+                <h3 class="font-bold text-slate-950 dark:text-white text-base">Mathable Deluxe</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 mb-4 leading-relaxed">
+                  Permainan matematik yang menguji pengiraan strategik, kepantasan minda, dan taktik spatial yang menarik.
+                </p>
+                <div class="flex items-center space-x-2 text-xs font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800/80 px-2.5 py-1.5 rounded-md w-fit">
+                  <i class="fa-solid fa-users text-brand-500"></i>
+                  <span>Maksimum 2 Murid / Sekolah</span>
+                </div>
+              </div>
+            </label>
+
+            <!-- Kad Pilihan 2 -->
+            <label class="relative block cursor-pointer">
+              <input type="radio" name="competition" value="MyMaths Kreatif Challenge" class="peer sr-only" onclick="toggleCompetition('MyMaths Kreatif Challenge')">
+              <div class="comp-card h-full p-5 rounded-xl border-2 border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 peer-checked:border-brand-500 peer-checked:ring-2 peer-checked:ring-brand-500/20 peer-checked:bg-brand-50/20 dark:peer-checked:bg-brand-950/10 hover:border-slate-300 dark:hover:border-slate-700 shadow-sm">
+                <div class="flex justify-between items-start mb-3">
+                  <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400 tracking-wider uppercase">Cabaran Berkumpulan</span>
+                  <span class="flex items-center justify-center w-5 h-5 rounded-full bg-slate-100 dark:bg-slate-800 text-transparent peer-checked:bg-brand-600 peer-checked:text-white transition-all">
+                    <i class="fa-solid fa-circle-check text-brand-600 dark:text-brand-400 hidden peer-checked:block"></i>
+                  </span>
+                </div>
+                <h3 class="font-bold text-slate-950 dark:text-white text-base">MyMaths Kreatif Challenge</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 mb-4 leading-relaxed">
+                  Pembinaan model logik konseptual dan pembentangan menggunakan geometri kreatif. Memerlukan bukti IDME.
+                </p>
+                <div class="flex items-center space-x-2 text-xs font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800/80 px-2.5 py-1.5 rounded-md w-fit">
+                  <i class="fa-solid fa-users-rectangle text-emerald-500"></i>
+                  <span>Maksimum 4 Murid / Sekolah</span>
+                </div>
+              </div>
+            </label>
+          </div>
+        </section>
+
+        <section class="glass-card rounded-2xl p-6 sm:p-8 shadow-glass dark:shadow-glass-dark border border-white/20 dark:border-slate-800/80 transition-all duration-300">
+          <div class="flex items-center space-x-3 mb-6">
+            <div class="w-8 h-8 rounded-lg bg-brand-100 dark:bg-brand-950 flex items-center justify-center text-brand-600 dark:text-brand-400 font-bold">2</div>
+            <h2 class="text-lg font-bold text-slate-900 dark:text-white">Maklumat Guru & Sekolah</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Pilihan Sekolah SJKT Daerah Pasir Gudang -->
+            <div class="md:col-span-2">
+              <label for="schoolName" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-2">Pilih Sekolah SJK(T) <span class="text-red-500">*</span></label>
+              <div class="relative">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400 dark:text-slate-500">
+                  <i class="fa-solid fa-school"></i>
+                </div>
+                <select id="schoolName" name="schoolName" required
+                  class="block w-full pl-10 pr-10 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-slate-950/50 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent dark:text-white text-sm transition-all shadow-inner appearance-none">
+                  <option value="" disabled selected>-- Sila Pilih Sekolah SJKT --</option>
+                  <option value="SJKT Ladang Sungai Plentong">SJK(T) Ladang Sungai Plentong</option>
+                  <option value="SJKT Ladang Mados">SJK(T) Ladang Mados</option>
+                  <option value="SJKT Masai">SJK(T) Masai</option>
+                  <option value="SJKT Bandar Seri Alam">SJK(T) Bandar Seri Alam</option>
+                  <option value="SJKT Ladang Tebrau">SJK(T) Ladang Tebrau</option>
+                  <option value="SJKT Ladang Ulu Tiram">SJK(T) Ladang Ulu Tiram</option>
+                  <option value="SJKT Ladang Mount Austin">SJK(T) Ladang Mount Austin</option>
+                  <option value="SJKT Permas Jaya">SJK(T) Permas Jaya</option>
+                  <option value="SJKT Pasir Gudang">SJK(T) Pasir Gudang</option>
+                  <option value="SJKT Desa Cemerlang">SJK(T) Desa Cemerlang</option>
+                </select>
+                <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-slate-400">
+                  <i class="fa-solid fa-chevron-down text-xs"></i>
+                </div>
+              </div>
+              <p id="schoolNameError" class="text-red-500 text-xs mt-1.5 hidden"></p>
+            </div>
+
+            <!-- Nama Penuh Guru -->
+            <div class="md:col-span-2">
+              <label for="guruName" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-2">Nama Penuh Guru Pembimbing <span class="text-red-500">*</span></label>
+              <div class="relative">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400 dark:text-slate-500">
+                  <i class="fa-regular fa-user"></i>
+                </div>
+                <input type="text" id="guruName" name="guruName" required placeholder="Masukkan nama penuh seperti dalam kad pengenalan"
+                  class="block w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-slate-950/50 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent dark:text-white text-sm transition-all shadow-inner">
+              </div>
+              <p id="guruNameError" class="text-red-500 text-xs mt-1.5 hidden"></p>
+            </div>
+
+            <!-- Alamat E-mel -->
+            <div>
+              <label for="guruEmail" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-2">Alamat E-mel Guru <span class="text-red-500">*</span></label>
+              <div class="relative">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400 dark:text-slate-500">
+                  <i class="fa-regular fa-envelope"></i>
+                </div>
+                <input type="email" id="guruEmail" name="guruEmail" required placeholder="Contoh: guru@moe-dl.edu.my"
+                  class="block w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-slate-950/50 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent dark:text-white text-sm transition-all shadow-inner">
+              </div>
+              <p id="guruEmailError" class="text-red-500 text-xs mt-1.5 hidden"></p>
+            </div>
+
+            <!-- No. Kad Pengenalan -->
+            <div>
+              <label for="guruIC" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-2">No. Kad Pengenalan Guru <span class="text-red-500">*</span></label>
+              <div class="relative">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400 dark:text-slate-500">
+                  <i class="fa-regular fa-id-card"></i>
+                </div>
+                <input type="text" id="guruIC" name="guruIC" required placeholder="Contoh: 850314101234 (12 digit)" maxlength="14"
+                  class="block w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-slate-950/50 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent dark:text-white text-sm transition-all shadow-inner">
+              </div>
+              <p id="guruICError" class="text-red-500 text-xs mt-1.5 hidden"></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="glass-card rounded-2xl p-6 sm:p-8 shadow-glass dark:shadow-glass-dark border border-white/20 dark:border-slate-800/80 transition-all duration-300">
+          <div class="flex items-center justify-between mb-6">
+            <div class="flex items-center space-x-3">
+              <div class="w-8 h-8 rounded-lg bg-brand-100 dark:bg-brand-950 flex items-center justify-center text-brand-600 dark:text-brand-400 font-bold">3</div>
+              <h2 class="text-lg font-bold text-slate-900 dark:text-white">Maklumat Murid</h2>
+            </div>
+            <span id="studentCountBadge" class="text-xs px-3 py-1 bg-brand-100 dark:bg-brand-950/60 text-brand-700 dark:text-brand-300 rounded-full font-bold">
+              Maksimum 2 Murid
+            </span>
+          </div>
+
+          <div id="studentCardsContainer" class="space-y-6">
+            <!-- Kad maklumat murid dinamik akan dijanakan di sini oleh JavaScript -->
+          </div>
+        </section>
+
+        <section id="evidenceSection" class="hidden glass-card rounded-2xl p-6 sm:p-8 shadow-glass dark:shadow-glass-dark border border-white/20 dark:border-slate-800/80 transition-all duration-300">
+          <div class="flex items-center space-x-3 mb-6">
+            <div class="w-8 h-8 rounded-lg bg-brand-100 dark:bg-brand-950 flex items-center justify-center text-brand-600 dark:text-brand-400 font-bold">4</div>
+            <h2 class="text-lg font-bold text-slate-900 dark:text-white">Muat Naik Fail Bukti (IDME)</h2>
+          </div>
+
+          <div class="space-y-4">
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wider">Muat Naik Dokumen Pengesahan <span class="text-red-500">*</span></label>
+            
+            <!-- Kawasan Seret & Lepas (Dropzone) -->
+            <div id="dropzone" class="border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-2xl p-6 text-center bg-white/30 dark:bg-slate-950/10 hover:bg-slate-50 dark:hover:bg-slate-950/30 transition-all duration-300 group cursor-pointer relative">
+              <input type="file" id="evidenceFile" name="evidenceFile" accept=".pdf,.jpg,.jpeg,.png" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" onchange="handleFileSelect(event)">
+              <div class="space-y-3 pointer-events-none">
+                <div class="w-12 h-12 rounded-xl bg-brand-50 dark:bg-slate-900 flex items-center justify-center text-brand-600 dark:text-brand-400 mx-auto transition-transform group-hover:scale-110 shadow-sm border border-brand-100/30 dark:border-slate-800">
+                  <i class="fa-solid fa-cloud-arrow-up text-xl"></i>
+                </div>
+                <div>
+                  <p class="text-sm font-semibold text-slate-800 dark:text-white">Heret & letak fail IDME anda di sini, atau <span class="text-brand-600 dark:text-brand-400">klik untuk cari</span></p>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Format yang diterima: PDF, JPG, JPEG, PNG (Maksimum: 10MB)</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel Paparan Fail Terpilih -->
+            <div id="fileDisplay" class="hidden p-4 rounded-xl bg-slate-100 dark:bg-slate-900 flex items-center justify-between shadow-inner border border-slate-200/50 dark:border-slate-800/80">
+              <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-lg bg-brand-500/10 text-brand-600 dark:text-brand-400 flex items-center justify-center text-lg">
+                  <i id="fileIcon" class="fa-regular fa-file-pdf"></i>
+                </div>
+                <div class="truncate max-w-[200px] sm:max-w-md">
+                  <p id="fileName" class="text-sm font-semibold text-slate-850 dark:text-white truncate">nama_dokumen.pdf</p>
+                  <p id="fileSize" class="text-xs text-slate-500 dark:text-slate-400">2.4 MB</p>
+                </div>
+              </div>
+              <button type="button" onclick="clearFile()" class="p-2 text-slate-400 hover:text-red-500 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 rounded-lg transition-all" title="Padam Fail">
+                <i class="fa-regular fa-trash-can text-base"></i>
+              </button>
+            </div>
+
+            <p id="fileError" class="text-red-500 text-xs mt-1.5 hidden"></p>
+          </div>
+        </section>
+
+        <!-- PANEL RINGKASAN RALAT -->
+        <div id="errorSummary" class="hidden p-4 rounded-xl border border-red-200 bg-red-50 dark:bg-red-950/20 dark:border-red-900/50 text-red-600 dark:text-red-400 space-y-2">
+          <div class="flex items-center space-x-2 font-bold text-sm">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <span>Sila perbetulkan ralat berikut sebelum menghantar pendaftaran:</span>
+          </div>
+          <ul id="errorList" class="list-disc list-inside text-xs space-y-1 pl-1"></ul>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-4 pt-4">
+          <button type="reset" onclick="resetForm(true)" class="flex-1 order-2 sm:order-1 px-6 py-3.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-bold text-sm bg-transparent hover:bg-slate-100 dark:hover:bg-slate-800/60 active:scale-[0.98] transition-all focus:outline-none focus:ring-2 focus:ring-slate-400">
+            <i class="fa-solid fa-arrow-rotate-left mr-2"></i>Set Semula Borang
+          </button>
+          <button type="submit" class="flex-1 order-1 sm:order-2 px-6 py-3.5 rounded-xl text-white font-bold text-sm bg-gradient-to-r from-brand-600 to-blue-600 hover:from-brand-700 hover:to-blue-700 active:scale-[0.98] transition-all shadow-md shadow-brand-500/20 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 dark:focus:ring-offset-slate-950">
+            <i class="fa-solid fa-paper-plane mr-2"></i>Hantar Pendaftaran
+          </button>
+        </div>
+
+      </form>
+    </div>
+
+    <!-- TAB 2: PAPAN PENDAHULU & STATISTIK -->
+    <div id="leaderboard-section-container" class="hidden space-y-8 animate-fade-in">
+      
+      <!-- GRID KAD STATISTIK (KPIs) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- KPI 1: Jumlah Sekolah -->
+        <div class="glass-card p-5 rounded-2xl border border-white/25 dark:border-slate-800/80 shadow-glass flex items-center space-x-4">
+          <div class="p-3.5 rounded-xl bg-blue-100 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 text-xl">
+            <i class="fa-solid fa-school"></i>
+          </div>
+          <div>
+            <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Jumlah Sekolah</p>
+            <h3 id="stat-total-schools" class="text-xl sm:text-2xl font-extrabold text-slate-950 dark:text-white mt-0.5">0</h3>
+          </div>
+        </div>
+
+        <!-- KPI 2: Jumlah Murid -->
+        <div class="glass-card p-5 rounded-2xl border border-white/25 dark:border-slate-800/80 shadow-glass flex items-center space-x-4">
+          <div class="p-3.5 rounded-xl bg-emerald-100 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 text-xl">
+            <i class="fa-solid fa-user-graduate"></i>
+          </div>
+          <div>
+            <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Jumlah Murid</p>
+            <h3 id="stat-total-students" class="text-xl sm:text-2xl font-extrabold text-slate-950 dark:text-white mt-0.5">0</h3>
+          </div>
+        </div>
+
+        <!-- KPI 3: Mathable Deluxe -->
+        <div class="glass-card p-5 rounded-2xl border border-white/25 dark:border-slate-800/80 shadow-glass flex items-center space-x-4">
+          <div class="p-3.5 rounded-xl bg-brand-100 dark:bg-brand-950/50 text-brand-600 dark:text-brand-400 text-xl">
+            <i class="fa-solid fa-calculator"></i>
+          </div>
+          <div>
+            <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Mathable</p>
+            <h3 id="stat-mathable" class="text-xl sm:text-2xl font-extrabold text-slate-950 dark:text-white mt-0.5">0</h3>
+          </div>
+        </div>
+
+        <!-- KPI 4: MyMaths Challenge -->
+        <div class="glass-card p-5 rounded-2xl border border-white/25 dark:border-slate-800/80 shadow-glass flex items-center space-x-4">
+          <div class="p-3.5 rounded-xl bg-purple-100 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400 text-xl">
+            <i class="fa-solid fa-users-rectangle"></i>
+          </div>
+          <div>
+            <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">MyMaths Challenge</p>
+            <h3 id="stat-mymaths" class="text-xl sm:text-2xl font-extrabold text-slate-950 dark:text-white mt-0.5">0</h3>
+          </div>
+        </div>
+      </div>
+
+      <!-- BAR CARIAN & KAWALAN PAPAN PENDAHULU -->
+      <div class="glass-card rounded-2xl p-6 shadow-glass dark:shadow-glass-dark border border-white/20 dark:border-slate-800/80 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="relative flex-grow">
+          <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 dark:text-slate-500">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </div>
+          <input type="text" id="leaderboardSearch" oninput="filterLeaderboard()" placeholder="Cari nama sekolah SJKT..."
+            class="block w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-slate-950/50 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent dark:text-white text-sm transition-all shadow-inner">
+        </div>
+        
+        <div class="flex items-center justify-between sm:justify-start gap-4">
+          <div id="data-status-badge" class="px-3.5 py-1.5 rounded-full bg-slate-100 dark:bg-slate-900 text-slate-500 dark:text-slate-400 text-[11px] font-bold border border-slate-200/50 dark:border-slate-800/40 flex items-center space-x-1.5">
+            <i class="fa-solid fa-database"></i>
+            <span id="data-status-text">Tiada Rekod Pendaftaran</span>
+          </div>
+          
+          <button onclick="fetchLeaderboardData(true)" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition-all font-bold text-xs flex items-center space-x-2 border border-slate-200/50 dark:border-slate-700/50 shadow-inner">
+            <i id="refresh-icon" class="fa-solid fa-rotate"></i>
+            <span>Segarkan</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- JADUAL PAPAN PENDAHULU -->
+      <div class="glass-card rounded-2xl shadow-glass dark:shadow-glass-dark border border-white/20 dark:border-slate-800/80 overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="min-w-full divide-y divide-slate-200/40 dark:divide-slate-800/50 text-left">
+            <thead class="bg-slate-100/40 dark:bg-slate-900/40 text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider">
+              <tr>
+                <th scope="col" class="px-6 py-4">SJK(T) Sekolah (Klik untuk perincian)</th>
+                <th scope="col" class="px-4 py-4 text-center">Mathable</th>
+                <th scope="col" class="px-4 py-4 text-center">MyMaths</th>
+                <th scope="col" class="px-6 py-4 text-right">Jumlah Murid</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-tbody" class="divide-y divide-slate-100/40 dark:divide-slate-800/40 text-sm">
+              <!-- Baris papan pendahulu dinamik dijana di sini -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- MODAL 1: DIALOG PERINCIAN GURU DAN PELAJAR SEKOLAH -->
+  <div id="schoolDetailsModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md transition-opacity duration-300">
+    <div class="max-w-2xl w-full glass-card max-h-[85vh] flex flex-col rounded-2xl border border-white/20 dark:border-slate-800 shadow-2xl overflow-hidden transform transition-all scale-95 duration-300">
+      
+      <!-- Pengepala Modal -->
+      <div class="p-6 border-b border-slate-200/50 dark:border-slate-800/50 flex justify-between items-center bg-brand-50/50 dark:bg-slate-900/50">
+        <div class="flex items-center space-x-3">
+          <div class="w-10 h-10 rounded-xl bg-brand-600 dark:bg-brand-500 flex items-center justify-center text-white text-lg">
+            <i class="fa-solid fa-school"></i>
+          </div>
+          <div>
+            <h3 id="modalSchoolName" class="font-extrabold text-base sm:text-lg text-slate-900 dark:text-white">Nama Sekolah SJKT</h3>
+            <p class="text-[10px] text-brand-600 dark:text-brand-400 font-bold tracking-wider uppercase">Senarai Pendaftaran Rasmi</p>
+          </div>
+        </div>
+        <button onclick="closeSchoolDetailsModal()" class="p-2 rounded-lg text-slate-400 hover:text-slate-650 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all" title="Tutup">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Kandungan Skrol Modal -->
+      <div id="modalDetailsContainer" class="p-6 overflow-y-auto flex-grow space-y-6">
+        <!-- Maklumat terperinci pendaftaran dijana secara dinamik di sini -->
+      </div>
+
+      <!-- Kaki Modal -->
+      <div class="p-4 border-t border-slate-200/50 dark:border-slate-800/50 bg-slate-100/50 dark:bg-slate-900/30 flex justify-end">
+        <button onclick="closeSchoolDetailsModal()" class="px-5 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-white font-bold text-xs transition-all shadow-sm active:scale-[0.98]">
+          Tutup Paparan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIALOG SISI MEMUAT / KEMAJUAN PENGHANTARAN -->
+  <div id="loadingOverlay" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+    <div class="max-w-md w-full glass-card p-8 rounded-2xl border border-white/10 dark:border-slate-800 text-center space-y-6 shadow-2xl">
+      <div class="relative w-20 h-20 mx-auto">
+        <div class="absolute inset-0 rounded-full border-4 border-slate-200/20 dark:border-slate-800/50"></div>
+        <div class="absolute inset-0 rounded-full border-4 border-t-brand-500 dark:border-t-brand-400 animate-spin"></div>
+        <div class="absolute inset-0 flex items-center justify-center text-brand-500 dark:text-brand-400">
+          <i class="fa-solid fa-calculator text-2xl animate-bounce"></i>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <h3 id="loadingStatusText" class="text-lg font-extrabold text-slate-900 dark:text-white">Menghantar Pendaftaran...</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400">Sila tunggu sebentar sementara rekod didaftarkan di dalam sistem.</p>
+      </div>
+
+      <!-- Bar Kemajuan Proses (Progress Bar) -->
+      <div class="space-y-1.5 text-left">
+        <div class="flex justify-between items-center text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">
+          <span id="progressStepName">Menyediakan fail pendaftaran</span>
+          <span id="progressPercent">0%</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-900 rounded-full overflow-hidden border border-slate-200/50 dark:border-slate-800/50">
+          <div id="progressBar" class="h-full bg-gradient-to-r from-brand-500 to-blue-500 transition-all duration-300 ease-out" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL NOTIFIKASI KEJAYAAN -->
+  <div id="successModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+    <div class="max-w-md w-full glass-card p-8 rounded-2xl border border-white/10 dark:border-slate-800 text-center space-y-6 shadow-2xl transform transition-all scale-95 duration-300">
+      <div class="flex justify-center">
+        <div class="checkmark">
+          <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+            <circle class="checkmark__circle" cx="26" cy="26" r="25" fill="none"/>
+            <path class="checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <h3 class="text-xl font-extrabold text-slate-900 dark:text-white">Pendaftaran Berjaya Dihantar!</h3>
+        <p class="text-sm text-slate-600 dark:text-slate-400">Pendaftaran telah berjaya direkodkan. Rekod pendaftaran dan fail bukti IDME telah dimuat naik ke pangkalan data sekolah.</p>
+      </div>
+
+      <button type="button" onclick="closeSuccessModal()" class="w-full px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition-all shadow-md active:scale-[0.98]">
+        Tutup
+      </button>
+    </div>
+  </div>
+
+  <!-- PENGEPALA BAWAH -->
+  <footer class="mt-auto border-t border-slate-200/50 dark:border-slate-800/50 bg-slate-50 dark:bg-slate-950 py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 dark:text-slate-400 gap-3">
+      <p>&copy; 2026 SJKT PPD Pasir Gudang. Hak Cipta Terpelihara.</p>
+      <p class="font-medium flex items-center">
+        Pembangunan Oleh&nbsp;<span class="text-brand-600 dark:text-brand-400 font-bold hover:underline cursor-pointer">Puspa Sankaran</span>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // Konfigurasi: Sila sambungkan Web App URL Google Apps Script yang telah dideploy di sini
+    const GOOGLE_SCRIPT_WEB_APP_URL = "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL";
+
+    // Keadaan Sistem (System State)
+    let state = {
+      competitionSelected: 'Mathable Deluxe',
+      uploadedFile: null,
+      fileBase64: null,
+      fileType: null,
+      fileName: null,
+      activeTab: 'form-tab',
+      leaderboardData: [],
+      registrations: [] // Menyimpan maklumat perincian guru dan pelajar secara lokal / live
+    };
+
+    // Senarai 10 sekolah SJK(T) mengikut permintaan spesifik user dengan statistik kosong (0) secara lalai
+    const MOCK_LEADERBOARD = [
+      { school: "SJKT Ladang Sungai Plentong", mathableCount: 0, myMathsCount: 0, totalStudents: 0 },
+      { school: "SJKT Ladang Mados", mathableCount: 0, myMathsCount: 0, totalStudents: 0 },
+      { school: "SJKT Masai", mathableCount: 0, myMathsCount: 0, totalStudents: 0 },
+      { school: "SJKT Bandar Seri Alam", mathableCount: 0, myMathsCount: 0, totalStudents: 0 },
+      { school: "SJKT Ladang Tebrau", mathableCount: 0, myMathsCount: 0, totalStudents: 0 },
+      { school: "SJKT Ladang Ulu Tiram", mathableCount: 0, myMathsCount: 0, totalStudents: 0 },
+      { school: "SJKT Ladang Mount Austin", mathableCount: 0, myMathsCount: 0, totalStudents: 0 },
+      { school: "SJKT Permas Jaya", mathableCount: 0, myMathsCount: 0, totalStudents: 0 },
+      { school: "SJKT Pasir Gudang", mathableCount: 0, myMathsCount: 0, totalStudents: 0 },
+      { school: "SJKT Desa Cemerlang", mathableCount: 0, myMathsCount: 0, totalStudents: 0 }
+    ];
+
+    // Auto-init semasa halaman dimuatkan
+    window.onload = function() {
+      // 1. Kenal pasti Tema Sistem Operasi Pengguna
+      if (localStorage.getItem('theme') === 'dark' || 
+          (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+        document.getElementById('themeIcon').className = 'fa-solid fa-sun text-lg text-amber-400';
+      } else {
+        document.documentElement.classList.remove('dark');
+        document.getElementById('themeIcon').className = 'fa-solid fa-moon text-lg text-slate-600';
+      }
+
+      // 2. Janakan baris kemasukan maklumat murid lalai (Maksimum 2 orang)
+      renderStudentFields(2);
+      
+      // 3. Pasangkan pemformat kad pengenalan (IC) automatik
+      setupRealtimeFormatters();
+
+      // 4. Muatkan Papan Pendahulu
+      fetchLeaderboardData();
+    };
+
+    // Fungsi penukaran tema (Gelap / Terang)
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      const icon = document.getElementById('themeIcon');
+      if (isDark) {
+        localStorage.setItem('theme', 'dark');
+        icon.className = 'fa-solid fa-sun text-lg text-amber-400';
+      } else {
+        localStorage.setItem('theme', 'light');
+        icon.className = 'fa-solid fa-moon text-lg text-slate-600';
+      }
+    }
+
+    // Tukar Tab Navigasi
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      const formContainer = document.getElementById('form-section-container');
+      const leaderboardContainer = document.getElementById('leaderboard-section-container');
+      const formBtn = document.getElementById('form-tab-btn');
+      const leaderboardBtn = document.getElementById('leaderboard-tab-btn');
+
+      if (tabName === 'form-tab') {
+        formContainer.classList.remove('hidden');
+        leaderboardContainer.classList.add('hidden');
+        
+        formBtn.className = "px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 flex items-center space-x-2 bg-white dark:bg-slate-850 text-brand-700 dark:text-white shadow-md";
+        leaderboardBtn.className = "px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-300 flex items-center space-x-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white";
+      } else {
+        formContainer.classList.add('hidden');
+        leaderboardContainer.classList.remove('hidden');
+        
+        leaderboardBtn.className = "px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 flex items-center space-x-2 bg-white dark:bg-slate-850 text-brand-700 dark:text-white shadow-md";
+        formBtn.className = "px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-300 flex items-center space-x-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white";
+        
+        fetchLeaderboardData();
+      }
+    }
+
+    // Menguruskan bilangan kad maklumat murid & paparan muat naik bukti berdasarkan pilihan kejohanan
+    function toggleCompetition(competitionName) {
+      state.competitionSelected = competitionName;
+      const evidenceSec = document.getElementById('evidenceSection');
+      const countBadge = document.getElementById('studentCountBadge');
+
+      if (competitionName === 'MyMaths Kreatif Challenge') {
+        renderStudentFields(4);
+        evidenceSec.classList.remove('hidden');
+        evidenceSec.classList.add('animate-fade-in');
+        countBadge.innerText = "Maksimum 4 Murid";
+        countBadge.className = "text-xs px-3 py-1 bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 rounded-full font-bold";
+      } else {
+        renderStudentFields(2);
+        evidenceSec.classList.add('hidden');
+        countBadge.innerText = "Maksimum 2 Murid";
+        countBadge.className = "text-xs px-3 py-1 bg-brand-100 dark:bg-brand-950/60 text-brand-700 dark:text-brand-300 rounded-full font-bold";
+        clearFile();
+      }
+      setupRealtimeFormatters();
+    }
+
+    function renderStudentFields(count) {
+      const container = document.getElementById('studentCardsContainer');
+      container.innerHTML = ''; 
+
+      for (let i = 1; i <= count; i++) {
+        const studentCard = document.createElement('div');
+        studentCard.className = "p-5 rounded-xl border border-slate-200/70 dark:border-slate-800/80 bg-white/40 dark:bg-slate-900/40 space-y-4 shadow-sm transition-all hover:shadow-md";
+        studentCard.innerHTML = `
+          <div class="flex items-center space-x-2 pb-2 border-b border-slate-100 dark:border-slate-800/60">
+            <i class="fa-solid fa-user-graduate text-brand-500"></i>
+            <span class="text-sm font-bold text-slate-900 dark:text-white">Murid ${i}</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+            <!-- Nama Penuh Murid -->
+            <div class="md:col-span-5">
+              <label for="studentName_${i}" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide mb-1.5">Nama Penuh Murid ${i} <span class="text-red-500">*</span></label>
+              <input type="text" id="studentName_${i}" name="studentName_${i}" required placeholder="Sila masukkan nama penuh murid"
+                class="block w-full px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm transition-all">
+              <p id="studentName_${i}_error" class="text-red-500 text-[11px] mt-1 hidden"></p>
+            </div>
+
+            <!-- No. Kad Pengenalan Murid -->
+            <div class="md:col-span-4">
+              <label for="studentIC_${i}" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide mb-1.5">No. Kad Pengenalan Murid ${i} <span class="text-red-500">*</span></label>
+              <input type="text" id="studentIC_${i}" name="studentIC_${i}" required placeholder="Contoh: 140512015432" maxlength="14"
+                class="student-ic-input block w-full px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm transition-all">
+              <p id="studentIC_${i}_error" class="text-red-500 text-[11px] mt-1 hidden"></p>
+            </div>
+
+            <!-- Kelas Murid -->
+            <div class="md:col-span-3">
+              <label for="studentClass_${i}" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide mb-1.5">Kelas <span class="text-red-500">*</span></label>
+              <input type="text" id="studentClass_${i}" name="studentClass_${i}" required placeholder="Contoh: 5 Valluvar"
+                class="block w-full px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm transition-all">
+              <p id="studentClass_${i}_error" class="text-red-500 text-[11px] mt-1 hidden"></p>
+            </div>
+          </div>
+        `;
+        container.appendChild(studentCard);
+      }
+    }
+
+    // Memasang sistem format IC automatik
+    function setupRealtimeFormatters() {
+      const guruICInput = document.getElementById('guruIC');
+      if (guruICInput) {
+        guruICInput.addEventListener('input', function(e) {
+          formatICInputField(e.target);
+        });
+      }
+
+      const studentICInputs = document.querySelectorAll('.student-ic-input');
+      studentICInputs.forEach(input => {
+        input.addEventListener('input', function(e) {
+          formatICInputField(e.target);
+        });
+      });
+    }
+
+    // Melakukan auto-pemformatan IC Malaysia standard (YYMMDD-PB-NNNN)
+    function formatICInputField(element) {
+      let rawVal = element.value.replace(/[^0-9]/g, ''); 
+      if (rawVal.length > 12) rawVal = rawVal.substring(0, 12);
+      
+      let formattedVal = "";
+      if (rawVal.length > 6) {
+        formattedVal += rawVal.substring(0, 6) + "-";
+        if (rawVal.length > 8) {
+          formattedVal += rawVal.substring(6, 8) + "-";
+          formattedVal += rawVal.substring(8);
+        } else {
+          formattedVal += rawVal.substring(6);
+        }
+      } else {
+        formattedVal = rawVal;
+      }
+      element.value = formattedVal;
+    }
+
+    // Menguruskan pemilihan fail bukti
+    function handleFileSelect(event) {
+      const file = event.target.files[0];
+      const errorEl = document.getElementById('fileError');
+      errorEl.classList.add('hidden');
+
+      if (!file) return;
+
+      const allowedExtensions = ['pdf', 'jpg', 'jpeg', 'png'];
+      const fileExt = file.name.split('.').pop().toLowerCase();
+      if (!allowedExtensions.includes(fileExt)) {
+        showInputError('fileError', 'Format fail tidak disokong. Hanya fail PDF, JPG, JPEG & PNG dibenarkan.');
+        clearFile();
+        return;
+      }
+
+      const maxSize = 10 * 1024 * 1024;
+      if (file.size > maxSize) {
+        showInputError('fileError', 'Saiz fail melebihi had 10MB. Sila muat naik fail yang lebih kecil.');
+        clearFile();
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        state.uploadedFile = file;
+        state.fileBase64 = e.target.result.split(',')[1];
+        state.fileType = file.type;
+        state.fileName = file.name;
+
+        document.getElementById('fileName').innerText = file.name;
+        document.getElementById('fileSize').innerText = formatBytes(file.size);
+        
+        const iconEl = document.getElementById('fileIcon');
+        if (fileExt === 'pdf') {
+          iconEl.className = 'fa-regular fa-file-pdf text-red-500';
+        } else {
+          iconEl.className = 'fa-regular fa-file-image text-emerald-500';
+        }
+
+        document.getElementById('dropzone').classList.add('hidden');
+        document.getElementById('fileDisplay').classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearFile() {
+      state.uploadedFile = null;
+      state.fileBase64 = null;
+      state.fileType = null;
+      state.fileName = null;
+      document.getElementById('evidenceFile').value = '';
+      document.getElementById('dropzone').classList.remove('hidden');
+      document.getElementById('fileDisplay').classList.add('hidden');
+      document.getElementById('fileError').classList.add('hidden');
+    }
+
+    function validateForm() {
+      let isValid = true;
+      const errors = [];
+      
+      clearAllValidationErrors();
+
+      const schoolName = document.getElementById('schoolName').value;
+      if (!schoolName) {
+        showInputError('schoolNameError', 'Sila pilih sekolah SJK(T) terlebih dahulu.');
+        errors.push('Nama Sekolah SJK(T) perlu dipilih');
+        isValid = false;
+      }
+
+      const guruName = document.getElementById('guruName').value.trim();
+      const guruEmail = document.getElementById('guruEmail').value.trim();
+      const guruIC = document.getElementById('guruIC').value.replace(/[^0-9]/g, '');
+
+      if (!guruName) {
+        showInputError('guruNameError', 'Nama guru pembimbing diperlukan.');
+        errors.push('Nama Guru Pembimbing tidak boleh dibiarkan kosong');
+        isValid = false;
+      }
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!guruEmail) {
+        showInputError('guruEmailError', 'Alamat e-mel guru diperlukan.');
+        errors.push('E-mel Guru tidak boleh dibiarkan kosong');
+        isValid = false;
+      } else if (!emailRegex.test(guruEmail)) {
+        showInputError('guruEmailError', 'Format alamat e-mel tidak sah.');
+        errors.push('Alamat e-mel guru tidak mengikut format yang betul');
+        isValid = false;
+      }
+
+      if (!guruIC) {
+        showInputError('guruICError', 'No. Kad Pengenalan guru diperlukan.');
+        errors.push('No. Kad Pengenalan Guru tidak boleh dibiarkan kosong');
+        isValid = false;
+      } else if (guruIC.length !== 12) {
+        showInputError('guruICError', 'No. Kad Pengenalan mestilah mengandungi tepat 12 digit nombor.');
+        errors.push('No. Kad Pengenalan Guru mestilah tepat 12 digit');
+        isValid = false;
+      }
+
+      const studentCount = state.competitionSelected === 'MyMaths Kreatif Challenge' ? 4 : 2;
+      const studentICs = [];
+
+      for (let i = 1; i <= studentCount; i++) {
+        const sName = document.getElementById(`studentName_${i}`).value.trim();
+        const sICRaw = document.getElementById(`studentIC_${i}`).value;
+        const sIC = sICRaw.replace(/[^0-9]/g, '');
+        const sClass = document.getElementById(`studentClass_${i}`).value.trim();
+
+        if (!sName) {
+          showInputError(`studentName_${i}_error`, `Nama Murid ${i} diperlukan.`);
+          errors.push(`Nama Murid ${i} tidak boleh dibiarkan kosong`);
+          isValid = false;
+        }
+
+        if (!sIC) {
+          showInputError(`studentIC_${i}_error`, `No. Kad Pengenalan Murid ${i} diperlukan.`);
+          errors.push(`No. Kad Pengenalan Murid ${i} tidak boleh dibiarkan kosong`);
+          isValid = false;
+        } else if (sIC.length !== 12) {
+          showInputError(`studentIC_${i}_error`, `No. Kad Pengenalan Murid ${i} mestilah tepat 12 digit.`);
+          errors.push(`No. Kad Pengenalan Murid ${i} mestilah tepat 12 digit`);
+          isValid = false;
+        } else {
+          if (studentICs.includes(sIC)) {
+            showInputError(`studentIC_${i}_error`, `Nombor IC Murid ${i} didapati bertindih.`);
+            errors.push(`No. Kad Pengenalan Murid ${i} adalah bertindih dengan murid lain`);
+            isValid = false;
+          } else {
+            studentICs.push(sIC);
+          }
+        }
+
+        if (!sClass) {
+          showInputError(`studentClass_${i}_error`, `Kelas Murid ${i} diperlukan.`);
+          errors.push(`Ruang Kelas bagi Murid ${i} tidak boleh dibiarkan kosong`);
+          isValid = false;
+        }
+      }
+
+      if (state.competitionSelected === 'MyMaths Kreatif Challenge') {
+        if (!state.uploadedFile) {
+          showInputError('fileError', 'Anda wajib memuat naik fail bukti IDME.');
+          errors.push('Fail Bukti IDME wajib dimuat naik bagi kejohanan MyMaths Kreatif Challenge');
+          isValid = false;
+        }
+      }
+
+      const errorSummary = document.getElementById('errorSummary');
+      const errorList = document.getElementById('errorList');
+      if (!isValid) {
+        errorList.innerHTML = '';
+        errors.forEach(err => {
+          const li = document.createElement('li');
+          li.innerText = err;
+          errorList.appendChild(li);
+        });
+        errorSummary.classList.remove('hidden');
+        errorSummary.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else {
+        errorSummary.classList.add('hidden');
+      }
+
+      return isValid;
+    }
+
+    function showInputError(elementId, message) {
+      const el = document.getElementById(elementId);
+      if (el) {
+        el.innerText = message;
+        el.classList.remove('hidden');
+        const targetInputId = elementId.replace('_error', '').replace('Error', '');
+        const inputEl = document.getElementById(targetInputId);
+        if (inputEl) {
+          inputEl.classList.add('border-red-500', 'focus:ring-red-500');
+          inputEl.classList.remove('border-slate-200', 'dark:border-slate-800');
+        }
+      }
+    }
+
+    function clearAllValidationErrors() {
+      const errorTexts = document.querySelectorAll('[id$="error"], [id$="Error"]');
+      errorTexts.forEach(el => el.classList.add('hidden'));
+
+      const inputs = document.querySelectorAll('input, select');
+      inputs.forEach(el => {
+        el.classList.remove('border-red-500', 'focus:ring-red-500');
+        el.classList.add('border-slate-200', 'dark:border-slate-800');
+      });
+    }
+
+    async function handleRegistrationSubmit(event) {
+      event.preventDefault();
+
+      if (!validateForm()) return;
+
+      showLoadingOverlay();
+
+      try {
+        const studentCount = state.competitionSelected === 'MyMaths Kreatif Challenge' ? 4 : 2;
+        const payload = {
+          competition: state.competitionSelected,
+          schoolName: document.getElementById('schoolName').value,
+          guruName: document.getElementById('guruName').value.trim(),
+          guruEmail: document.getElementById('guruEmail').value.trim(),
+          guruIC: document.getElementById('guruIC').value.replace(/[^0-9]/g, ''),
+          
+          student1Name: document.getElementById('studentName_1').value.trim(),
+          student1IC: document.getElementById('studentIC_1').value.replace(/[^0-9]/g, ''),
+          student1Class: document.getElementById('studentClass_1').value.trim(),
+          
+          student2Name: document.getElementById('studentName_2').value.trim(),
+          student2IC: document.getElementById('studentIC_2').value.replace(/[^0-9]/g, ''),
+          student2Class: document.getElementById('studentClass_2').value.trim(),
+
+          student3Name: studentCount >= 3 ? document.getElementById('studentName_3').value.trim() : "",
+          student3IC: studentCount >= 3 ? document.getElementById('studentIC_3').value.replace(/[^0-9]/g, '') : "",
+          student3Class: studentCount >= 3 ? document.getElementById('studentClass_3').value.trim() : "",
+
+          student4Name: studentCount >= 4 ? document.getElementById('studentName_4').value.trim() : "",
+          student4IC: studentCount >= 4 ? document.getElementById('studentIC_4').value.replace(/[^0-9]/g, '') : "",
+          student4Class: studentCount >= 4 ? document.getElementById('studentClass_4').value.trim() : "",
+
+          fileBase64: state.fileBase64,
+          fileType: state.fileType,
+          fileName: state.fileName
+        };
+
+        // Simpan rekod pendaftaran ke dalam memori tempatan (local state) untuk membolehkan simulasi interaksi terperinci yang hebat!
+        state.registrations.push({
+          ...payload,
+          evidenceUrl: state.uploadedFile ? "https://drive.google.com/mock-file-url" : ""
+        });
+
+        await updateProgress("Menyediakan set data pendaftaran...", 20);
+        await sleep(400);
+
+        if (state.fileBase64) {
+          await updateProgress("Memuat naik dokumen bukti IDME ke Google Drive...", 55);
+        } else {
+          await updateProgress("Menyediakan baris pendaftaran pangkalan data...", 55);
+        }
+        await sleep(500);
+
+        await updateProgress("Merekodkan pendaftaran ke dalam Google Sheets...", 85);
+
+        // Berkomunikasi dengan GAS sekiranya URL tersedia
+        if (GOOGLE_SCRIPT_WEB_APP_URL && GOOGLE_SCRIPT_WEB_APP_URL !== "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL") {
+          await fetch(GOOGLE_SCRIPT_WEB_APP_URL, {
+            method: 'POST',
+            mode: 'no-cors', 
+            headers: {
+              'Content-Type': 'text/plain'
+            },
+            body: JSON.stringify(payload)
+          });
+        } else {
+          await sleep(1000);
+        }
+
+        await updateProgress("Melengkapkan proses pendaftaran...", 100);
+        await sleep(500);
+
+        hideLoadingOverlay();
+        openSuccessModal();
+        resetForm(false); 
+
+        // Kira semula statistik papan pendahulu secara live dalam memori
+        recalculateLocalLeaderboard();
+
+      } catch (err) {
+        console.error("Gagal menghantar:", err);
+        hideLoadingOverlay();
+        showSubmissionErrorBanner("Terdapat masalah teknikal dikesan semasa menghantar data ke Google Apps Script.");
+      }
+    }
+
+    function showSubmissionErrorBanner(msg) {
+      const summary = document.getElementById('errorSummary');
+      const list = document.getElementById('errorList');
+      list.innerHTML = `<li>Ralat: ${msg}</li>`;
+      summary.classList.remove('hidden');
+      summary.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function showLoadingOverlay() {
+      document.getElementById('loadingOverlay').classList.remove('hidden');
+    }
+
+    function hideLoadingOverlay() {
+      document.getElementById('loadingOverlay').classList.add('hidden');
+    }
+
+    function updateProgress(stepText, percentage) {
+      return new Promise((resolve) => {
+        document.getElementById('progressStepName').innerText = stepText;
+        document.getElementById('progressBar').style.width = percentage + "%";
+        document.getElementById('progressPercent').innerText = percentage + "%";
+        resolve();
+      });
+    }
+
+    function openSuccessModal() {
+      document.getElementById('successModal').classList.remove('hidden');
+      setTimeout(() => {
+        document.getElementById('successModal').querySelector('.glass-card').classList.add('scale-100');
+        document.getElementById('successModal').querySelector('.glass-card').classList.remove('scale-95');
+      }, 50);
+    }
+
+    function closeSuccessModal() {
+      const modal = document.getElementById('successModal');
+      modal.querySelector('.glass-card').classList.remove('scale-100');
+      modal.querySelector('.glass-card').classList.add('scale-95');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        switchTab('leaderboard-tab');
+      }, 200);
+    }
+
+    // Mengambil Data Papan Pendahulu (Live atau Simulasi)
+    async function fetchLeaderboardData(forceUserRefresh = false) {
+      const refreshIcon = document.getElementById('refresh-icon');
+      if (forceUserRefresh && refreshIcon) {
+        refreshIcon.classList.add('animate-spin');
+      }
+
+      const hasUrlSet = GOOGLE_SCRIPT_WEB_APP_URL && GOOGLE_SCRIPT_WEB_APP_URL !== "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL";
+      
+      try {
+        if (hasUrlSet) {
+          const response = await fetch(`${GOOGLE_SCRIPT_WEB_APP_URL}?action=getLeaderboard`);
+          const result = await response.json();
+          
+          if (result && result.status === "success") {
+            state.leaderboardData = result.leaderboard;
+            state.registrations = result.registrations || [];
+            updateStatsUI(result.stats);
+            document.getElementById('data-status-text').innerText = "Data SJKT Masa-Nyata (Live)";
+            document.getElementById('data-status-badge').className = "px-3.5 py-1.5 rounded-full bg-emerald-100/60 dark:bg-emerald-950/45 text-emerald-700 dark:text-emerald-400 text-[11px] font-bold border border-emerald-200/50 dark:border-emerald-850/40 flex items-center space-x-1.5";
+          } else {
+            useMockData();
+          }
+        } else {
+          useMockData();
+        }
+      } catch (err) {
+        console.warn("Gagal mengambil data, menggunakan memori tempatan:", err);
+        useMockData();
+      } finally {
+        if (forceUserRefresh && refreshIcon) {
+          setTimeout(() => {
+            refreshIcon.classList.remove('animate-spin');
+          }, 600);
+        }
+        renderLeaderboardTable();
+      }
+    }
+
+    // Membina semula data simulasi tempatan berdasarkan kandungan state.registrations
+    function recalculateLocalLeaderboard() {
+      // Set semula semua kiraan sekolah kepada 0
+      const localLeaderboard = MOCK_LEADERBOARD.map(schoolItem => {
+        return {
+          school: schoolItem.school,
+          mathableCount: 0,
+          myMathsCount: 0,
+          totalStudents: 0
+        };
+      });
+
+      let totalStudents = 0;
+      let mathableTotal = 0;
+      let myMathsTotal = 0;
+
+      // Imbas semua rekod pendaftaran untuk mengira statistik
+      state.registrations.forEach(reg => {
+        const schoolObj = localLeaderboard.find(item => item.school === reg.schoolName);
+        if (schoolObj) {
+          const studentsCount = reg.competition === "MyMaths Kreatif Challenge" ? 4 : 2;
+          if (reg.competition === "Mathable Deluxe") {
+            schoolObj.mathableCount += studentsCount;
+            mathableTotal += studentsCount;
+          } else {
+            schoolObj.myMathsCount += studentsCount;
+            myMathsTotal += studentsCount;
+          }
+          schoolObj.totalStudents += studentsCount;
+          totalStudents += studentsCount;
+        }
+      });
+
+      state.leaderboardData = localLeaderboard;
+
+      const activeSchools = localLeaderboard.filter(s => s.totalStudents > 0).length;
+
+      updateStatsUI({
+        totalStudents: totalStudents,
+        totalSchools: activeSchools,
+        competitionCounts: {
+          "Mathable Deluxe": mathableTotal,
+          "MyMaths Kreatif Challenge": myMathsTotal
+        }
+      });
+
+      // Kemas kini status bar jika ada sekurang-kurangnya 1 rekod
+      if (state.registrations.length > 0) {
+        document.getElementById('data-status-text').innerText = "Data Simulasi Interaktif";
+        document.getElementById('data-status-badge').className = "px-3.5 py-1.5 rounded-full bg-blue-100/60 dark:bg-blue-950/45 text-blue-700 dark:text-blue-400 text-[11px] font-bold border border-blue-200/50 dark:border-blue-850/40 flex items-center space-x-1.5";
+      }
+
+      renderLeaderboardTable();
+    }
+
+    function useMockData() {
+      recalculateLocalLeaderboard();
+    }
+
+    function updateStatsUI(stats) {
+      document.getElementById('stat-total-schools').innerText = stats.totalSchools;
+      document.getElementById('stat-total-students').innerText = stats.totalStudents;
+      document.getElementById('stat-mathable').innerText = stats.competitionCounts["Mathable Deluxe"];
+      document.getElementById('stat-mymaths').innerText = stats.competitionCounts["MyMaths Kreatif Challenge"];
+    }
+
+    function renderLeaderboardTable() {
+      const tbody = document.getElementById('leaderboard-tbody');
+      tbody.innerHTML = '';
+
+      if (state.leaderboardData.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="4" class="px-6 py-10 text-center text-slate-500 dark:text-slate-400">
+              <i class="fa-solid fa-folder-open text-3xl mb-2 block"></i>
+              Tiada data pendaftaran direkodkan lagi.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      const maxStudents = Math.max(...state.leaderboardData.map(d => d.totalStudents), 1);
+
+      state.leaderboardData.forEach((row, index) => {
+        const percentage = Math.min((row.totalStudents / maxStudents) * 100, 100);
+
+        const tr = document.createElement('tr');
+        // Tambahkan fungsi interaktif klik pada setiap baris jadual sekolah
+        tr.className = "hover:bg-brand-50/40 dark:hover:bg-slate-900/50 transition-all duration-150 cursor-pointer group";
+        tr.setAttribute('onclick', `showSchoolDetails("${row.school}")`);
+        
+        tr.innerHTML = `
+          <td class="px-6 py-4.5 font-semibold text-slate-900 dark:text-white">
+            <div class="flex flex-col">
+              <span class="flex items-center space-x-1.5 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
+                <span>${row.school}</span>
+                <i class="fa-solid fa-circle-info text-xs text-slate-300 dark:text-slate-600 group-hover:text-brand-500 transition-colors" title="Klik untuk lihat perincian"></i>
+              </span>
+              <div class="w-24 sm:w-48 bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full mt-1.5 overflow-hidden">
+                <div class="h-full bg-brand-500 rounded-full" style="width: ${percentage}%"></div>
+              </div>
+            </div>
+          </td>
+          <td class="px-4 py-4.5 text-center font-medium text-slate-650 dark:text-slate-300 whitespace-nowrap">${row.mathableCount}</td>
+          <td class="px-4 py-4.5 text-center font-medium text-slate-650 dark:text-slate-300 whitespace-nowrap">${row.myMathsCount}</td>
+          <td class="px-6 py-4.5 text-right font-extrabold text-brand-600 dark:text-brand-400 whitespace-nowrap">${row.totalStudents} orang</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function showSchoolDetails(schoolName) {
+      const modal = document.getElementById('schoolDetailsModal');
+      const titleEl = document.getElementById('modalSchoolName');
+      const container = document.getElementById('modalDetailsContainer');
+      
+      titleEl.innerText = schoolName;
+      container.innerHTML = '';
+
+      // Tapis pendaftaran mengikut sekolah yang diklik
+      const schoolRegs = state.registrations.filter(reg => reg.schoolName === schoolName);
+
+      if (schoolRegs.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-10 text-slate-500 dark:text-slate-400 space-y-3">
+            <div class="w-16 h-16 rounded-full bg-slate-100 dark:bg-slate-900 flex items-center justify-center text-slate-400 mx-auto text-xl">
+              <i class="fa-solid fa-folder-open"></i>
+            </div>
+            <div>
+              <p class="font-bold text-sm text-slate-800 dark:text-white">Tiada Rekod Pendaftaran Temui</p>
+              <p class="text-xs text-slate-500 mt-1">Sila isi borang pendaftaran untuk sekolah SJKT ini terlebih dahulu bagi memaparkan maklumat guru dan murid secara terus.</p>
+            </div>
+          </div>
+        `;
+      } else {
+        // Paparkan senarai pendaftaran yang berjaya dibuat bagi sekolah ini
+        schoolRegs.forEach((reg, index) => {
+          const card = document.createElement('div');
+          card.className = "p-5 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white/50 dark:bg-slate-950/40 space-y-4 shadow-sm";
+          
+          // Kenal pasti jenis pertandingan
+          const isMyMaths = reg.competition === "MyMaths Kreatif Challenge";
+          const maxStudents = isMyMaths ? 4 : 2;
+
+          let studentItemsHTML = '';
+          for (let i = 1; i <= maxStudents; i++) {
+            const studentName = reg[`student${i}Name`] || '-';
+            const studentIC = reg[`student${i}IC`] ? formatICWithMask(reg[`student${i}IC`]) : '-';
+            const studentClass = reg[`student${i}Class`] || '-';
+
+            studentItemsHTML += `
+              <div class="p-3.5 rounded-lg bg-slate-100/50 dark:bg-slate-900/50 border border-slate-150 dark:border-slate-800/60">
+                <p class="text-[10px] font-bold text-brand-500 uppercase tracking-wider">Murid ${i}</p>
+                <p class="font-bold text-sm text-slate-900 dark:text-white mt-1">${studentName}</p>
+                <div class="flex justify-between items-center text-xs text-slate-500 dark:text-slate-400 mt-1.5">
+                  <span>KP: ${studentIC}</span>
+                  <span class="px-2 py-0.5 rounded bg-brand-100/60 dark:bg-brand-950/40 text-brand-800 dark:text-brand-300 text-[10px] font-bold uppercase">${studentClass}</span>
+                </div>
+              </div>
+            `;
+          }
+
+          // Cek sekiranya ada pautan dokumen bukti IDME
+          let evidenceHTML = '';
+          if (isMyMaths && reg.evidenceUrl) {
+            evidenceHTML = `
+              <div class="pt-2">
+                <a href="${reg.evidenceUrl}" target="_blank" class="inline-flex items-center space-x-2 text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline">
+                  <i class="fa-regular fa-file-pdf text-base"></i>
+                  <span>Lihat Dokumen Bukti (IDME) Google Drive</span>
+                </a>
+              </div>
+            `;
+          }
+
+          card.innerHTML = `
+            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 pb-3 border-b border-slate-200/50 dark:border-slate-800/60">
+              <span class="px-3 py-1 rounded-full bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-brand-300 text-[10px] font-extrabold uppercase tracking-wider w-fit">
+                Pendaftaran #${index + 1}
+              </span>
+              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 flex items-center space-x-1.5">
+                <i class="fa-solid fa-trophy text-amber-500"></i>
+                <span class="font-bold text-slate-850 dark:text-white">${reg.competition}</span>
+              </span>
+            </div>
+
+            <!-- Panel Maklumat Guru -->
+            <div class="space-y-2">
+              <p class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest flex items-center space-x-1.5">
+                <i class="fa-regular fa-user"></i>
+                <span>Guru Pembimbing</span>
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs bg-slate-50/50 dark:bg-slate-900/30 p-3 rounded-lg border border-slate-150 dark:border-slate-850">
+                <div>
+                  <span class="text-slate-400">Nama Penuh:</span>
+                  <p class="font-semibold text-slate-800 dark:text-slate-200 mt-0.5">${reg.guruName}</p>
+                </div>
+                <div>
+                  <span class="text-slate-400">Alamat E-mel:</span>
+                  <p class="font-semibold text-slate-850 dark:text-slate-200 mt-0.5 truncate">${reg.guruEmail}</p>
+                </div>
+                <div>
+                  <span class="text-slate-400">No. Kad Pengenalan:</span>
+                  <p class="font-semibold text-slate-800 dark:text-slate-200 mt-0.5">${formatICWithMask(reg.guruIC)}</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel Senarai Pelajar -->
+            <div class="space-y-2">
+              <p class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest flex items-center space-x-1.5">
+                <i class="fa-solid fa-users"></i>
+                <span>Senarai Peserta Murid</span>
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                ${studentItemsHTML}
+              </div>
+            </div>
+
+            ${evidenceHTML}
+          `;
+          container.appendChild(card);
+        });
+      }
+
+      // Tampilkan Modal
+      modal.classList.remove('hidden');
+      setTimeout(() => {
+        modal.querySelector('.glass-card').classList.add('scale-100');
+        modal.querySelector('.glass-card').classList.remove('scale-95');
+      }, 50);
+    }
+
+    function closeSchoolDetailsModal() {
+      const modal = document.getElementById('schoolDetailsModal');
+      modal.querySelector('.glass-card').classList.remove('scale-100');
+      modal.querySelector('.glass-card').classList.add('scale-95');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+      }, 200);
+    }
+
+    // Melakukan topeng keselamatan pada nombor kad pengenalan untuk perlindungan privasi
+    function formatICWithMask(rawIC) {
+      const clean = rawIC.replace(/[^0-9]/g, '');
+      if (clean.length < 12) return rawIC;
+      return `${clean.substring(0, 6)}-XX-XX${clean.substring(10)}`;
+    }
+
+    // Fungsi Tapisan Carian Papan Pendahulu
+    function filterLeaderboard() {
+      const query = document.getElementById('leaderboardSearch').value.toLowerCase().trim();
+      
+      if (!query) {
+        renderLeaderboardTable();
+        return;
+      }
+
+      const filtered = state.leaderboardData.filter(item => 
+        item.school.toLowerCase().includes(query)
+      );
+
+      const tbody = document.getElementById('leaderboard-tbody');
+      tbody.innerHTML = '';
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="4" class="px-6 py-10 text-center text-slate-500 dark:text-slate-400">
+              <i class="fa-solid fa-magnifying-glass-chart text-3xl mb-2 block text-slate-300"></i>
+              Tiada nama sekolah SJKT sepadan ditemui.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      const maxStudents = Math.max(...state.leaderboardData.map(d => d.totalStudents), 1);
+
+      filtered.forEach((row, index) => {
+        const percentage = Math.min((row.totalStudents / maxStudents) * 100, 100);
+
+        const tr = document.createElement('tr');
+        tr.className = "hover:bg-brand-50/40 dark:hover:bg-slate-900/50 transition-all duration-150 cursor-pointer group";
+        tr.setAttribute('onclick', `showSchoolDetails("${row.school}")`);
+        
+        tr.innerHTML = `
+          <td class="px-6 py-4.5 font-semibold text-slate-900 dark:text-white">
+            <div class="flex flex-col">
+              <span class="flex items-center space-x-1.5 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
+                <span>${row.school}</span>
+                <i class="fa-solid fa-circle-info text-xs text-slate-300 dark:text-slate-600 group-hover:text-brand-500 transition-colors"></i>
+              </span>
+              <div class="w-24 sm:w-48 bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full mt-1.5 overflow-hidden">
+                <div class="h-full bg-brand-500 rounded-full" style="width: ${percentage}%"></div>
+              </div>
+            </div>
+          </td>
+          <td class="px-4 py-4.5 text-center font-medium text-slate-650 dark:text-slate-300 whitespace-nowrap">${row.mathableCount}</td>
+          <td class="px-4 py-4.5 text-center font-medium text-slate-650 dark:text-slate-300 whitespace-nowrap">${row.myMathsCount}</td>
+          <td class="px-6 py-4.5 text-right font-extrabold text-brand-600 dark:text-brand-400 whitespace-nowrap">${row.totalStudents} orang</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function resetForm(shouldAsk) {
+      if (shouldAsk) {
+        clearAllValidationErrors();
+        document.getElementById('errorSummary').classList.add('hidden');
+      }
+      document.getElementById('registrationForm').reset();
+      clearFile();
+      toggleCompetition('Mathable Deluxe');
+    }
+
+    function formatBytes(bytes, decimals = 2) {
+      if (bytes === 0) return '0 Bytes';
+      const k = 1024;
+      const dm = decimals < 0 ? 0 : decimals;
+      const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return parseFloat((bytes / Math.pow(k, i)).toFixed(dm)) + ' ' + sizes[i];
+    }
+
+    function sleep(ms) {
+      return new Promise(resolve => setTimeout(resolve, ms));
+    }
+  </script>
+</body>
+</html>
